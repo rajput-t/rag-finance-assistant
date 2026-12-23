@@ -6,6 +6,7 @@ langchain-chroma
 langchain-huggingface
 langchain-text-splitters
 chromadb
+rank-bm25
 sentence-transformers
 pypdf
 streamlit

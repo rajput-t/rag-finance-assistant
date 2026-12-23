@@ -1,0 +1,569 @@
+{
+  "evaluated_at": "2026-11-19T20:36:29+00:00",
+  "k": 5,
+  "embed_model": "BAAI/bge-base-en-v1.5",
+  "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "strategies": [
+    {
+      "strategy": "Dense only",
+      "hit@1": 0.6833333333333333,
+      "hit@3": 0.8333333333333334,
+      "hit@5": 0.8833333333333333,
+      "mrr@5": 0.7597222222222223,
+      "latency_ms": 46.18036666749201,
+      "hit@5_by_doc": {
+        "Annual_Report_FY2025_sbi.pdf": 0.7333333333333333,
+        "Axis_Bank_IR_24-25.pdf": 0.9333333333333333,
+        "MSME-ANNUAL-REPORT-2024-25-ENGLISH.pdf": 0.8666666666666667,
+        "bcbs189.pdf": 1.0
+      }
+    },
+    {
+      "strategy": "BM25 only",
+      "hit@1": 0.7,
+      "hit@3": 0.8833333333333333,
+      "hit@5": 0.9,
+      "mrr@5": 0.7875,
+      "latency_ms": 66.98975666658953,
+      "hit@5_by_doc": {
+        "Annual_Report_FY2025_sbi.pdf": 0.8,
+        "Axis_Bank_IR_24-25.pdf": 0.9333333333333333,
+        "MSME-ANNUAL-REPORT-2024-25-ENGLISH.pdf": 0.9333333333333333,
+        "bcbs189.pdf": 0.9333333333333333
+      }
+    },
+    {
+      "strategy": "Hybrid (RRF)",
+      "hit@1": 0.7333333333333333,
+      "hit@3": 0.9166666666666666,
+      "hit@5": 0.95,
+      "mrr@5": 0.8213888888888888,
+      "latency_ms": 95.80064332597733,
+      "hit@5_by_doc": {
+        "Annual_Report_FY2025_sbi.pdf": 0.8666666666666667,
+        "Axis_Bank_IR_24-25.pdf": 0.9333333333333333,
+        "MSME-ANNUAL-REPORT-2024-25-ENGLISH.pdf": 1.0,
+        "bcbs189.pdf": 1.0
+      }
+    },
+    {
+      "strategy": "Dense + rerank",
+      "hit@1": 0.6333333333333333,
+      "hit@3": 0.9,
+      "hit@5": 0.9666666666666667,
+      "mrr@5": 0.7805555555555556,
+      "latency_ms": 88.25992499672188,
+      "hit@5_by_doc": {
+        "Annual_Report_FY2025_sbi.pdf": 0.9333333333333333,
+        "Axis_Bank_IR_24-25.pdf": 1.0,
+        "MSME-ANNUAL-REPORT-2024-25-ENGLISH.pdf": 0.9333333333333333,
+        "bcbs189.pdf": 1.0
+      }
+    },
+    {
+      "strategy": "Hybrid + rerank (default)",
+      "hit@1": 0.65,
+      "hit@3": 0.95,
+      "hit@5": 0.9833333333333333,
+      "mrr@5": 0.7972222222222223,
+      "latency_ms": 163.09295666578691,
+      "hit@5_by_doc": {
+        "Annual_Report_FY2025_sbi.pdf": 0.9333333333333333,
+        "Axis_Bank_IR_24-25.pdf": 1.0,
+        "MSME-ANNUAL-REPORT-2024-25-ENGLISH.pdf": 1.0,
+        "bcbs189.pdf": 1.0
+      }
+    }
+  ],
+  "relevance_gate": {
+    "min_relevance": 0.02,
+    "answerable_declined": 0,
+    "answerable_total": 60,
+    "answerable_relevance_p10": 0.9932149648666382,
+    "out_of_scope_declined": 8,
+    "out_of_scope_total": 8,
+    "out_of_scope_max_relevance": 0.00022366295161191374
+  },
+  "per_question_rank": {
+    "q001": {
+      "question": "What was the NPS score for the Branch Channel of State Bank of India for the fiscal year 2025?",
+      "Dense only": 3,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 3,
+      "Hybrid + rerank (default)": 3
+    },
+    "q002": {
+      "question": "What is the State Bank of India's (SBI) approach to determining materiality in the 2024-25 Consolidated Financial Statements?",
+      "Dense only": null,
+      "BM25 only": null,
+      "Hybrid (RRF)": 3,
+      "Dense + rerank": 4,
+      "Hybrid + rerank (default)": 3
+    },
+    "q003": {
+      "question": "In which year did State Bank of India become a signatory to the Partnership for Carbon Accounting Financials (PCAF), and what is the expected impact of this on the Bank's sustainability reporting?",
+      "Dense only": 1,
+      "BM25 only": 2,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q004": {
+      "question": "What percentage of total deposits and loans & advances does the Retail Banking segment manage for State Bank of India (SBI) as of the 2024-25 Annual Report?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q005": {
+      "question": "What was the percentage of Net Non-Performing Assets (Net NPA) for the State Bank of India (SBI) in the fiscal year 2024-25, and how does it compare to the previous fiscal years?",
+      "Dense only": null,
+      "BM25 only": null,
+      "Hybrid (RRF)": null,
+      "Dense + rerank": 4,
+      "Hybrid + rerank (default)": null
+    },
+    "q006": {
+      "question": "What technical skills and governance competencies are required for directors at State Bank of India as per the RBI master circular dated 2nd August 2019?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q007": {
+      "question": "What additional Common Equity Tier 1 capital requirement does State Bank of India face as a D-SIB starting from April 1, 2025, and what is the current level of the Leverage ratio requirement for the bank?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q008": {
+      "question": "How much did State Bank of India credit to the Profit and Loss Account for the net asset value of specific trust accounts managed by National Asset Reconstruction Company Ltd. as of the end of the 2024-25 fiscal year?",
+      "Dense only": 1,
+      "BM25 only": 2,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q009": {
+      "question": "How much was the total sanctioned amount for the Project SBIF CONSERW: Waste No More initiative in FY 2024-25?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q010": {
+      "question": "How many employees at SBI completed the mandatory e-lesson on Information System & Cyber Security in fiscal year 2024-25?",
+      "Dense only": 2,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q011": {
+      "question": "How does State Bank of India handle the write-back of provisions for sale transactions involving Security Receipts guaranteed by the Government of India?",
+      "Dense only": null,
+      "BM25 only": 2,
+      "Hybrid (RRF)": 3,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q012": {
+      "question": "What are the UDINs and partner registration numbers for the chartered accountants involved in the State Bank of India's 2024-25 annual report?",
+      "Dense only": 1,
+      "BM25 only": null,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 4,
+      "Hybrid + rerank (default)": 4
+    },
+    "q013": {
+      "question": "What were the total sitting fees paid to non-executive non-official directors for attending meetings of the Central Board and Board Level Committees during the fiscal year 2024-25 at State Bank of India?",
+      "Dense only": 1,
+      "BM25 only": 2,
+      "Hybrid (RRF)": 2,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q014": {
+      "question": "How many SBI Foreign Office customers are using the \"One View\" feature of YONO Global as of FY 24-25?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q015": {
+      "question": "What does the audit opinion cover for the State Bank of India's financial statements as of March 31, 2025, in terms of the required financial statements and their compliance with Indian accounting standards?",
+      "Dense only": null,
+      "BM25 only": 3,
+      "Hybrid (RRF)": null,
+      "Dense + rerank": null,
+      "Hybrid + rerank (default)": 2
+    },
+    "q016": {
+      "question": "What is the status of the financial statements of the subsidiary located outside India, and how does it affect the audit opinion of Axis Bank for the fiscal year 2024-25?",
+      "Dense only": 1,
+      "BM25 only": 2,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q017": {
+      "question": "What percentage of Axis Bank directors have expertise in finance, and how many directors fall into this category for the 2024-25 Integrated Annual Report?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q018": {
+      "question": "What committees make up the Board of Directors at Axis Bank for the fiscal year 2025?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q019": {
+      "question": "What was the basic earnings per share (EPS) for Axis Bank for the fiscal year ended 31 March 2025, and how does it compare to the previous year?",
+      "Dense only": 4,
+      "BM25 only": 3,
+      "Hybrid (RRF)": 3,
+      "Dense + rerank": 4,
+      "Hybrid + rerank (default)": 4
+    },
+    "q020": {
+      "question": "What core skills and expertise did Axis Bank identify for its Board members as of fiscal 2025, in compliance with Schedule V of the SEBI Listing Regulations?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q021": {
+      "question": "How does Axis Bank ensure compliance with SEBI’s updated BRSR assurance norms in its digital innovation strategies?",
+      "Dense only": 3,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 2,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q022": {
+      "question": "What are the key focus areas of Axis Bank's SPARSH 2.0 initiative for enhancing customer experience in the fiscal year 2024-25?",
+      "Dense only": null,
+      "BM25 only": 3,
+      "Hybrid (RRF)": 4,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q023": {
+      "question": "Did Axis Bank comply with any specific regulations or standards mentioned in the report for the period under review, and which ones were found to be not applicable?",
+      "Dense only": 2,
+      "BM25 only": 2,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q024": {
+      "question": "What risk management structure does Axis Bank have in place for the 2024-25 fiscal year, and how is it overseen by the Board and the Risk Management Committee?",
+      "Dense only": 3,
+      "BM25 only": null,
+      "Hybrid (RRF)": null,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 3
+    },
+    "q025": {
+      "question": "How does Axis Bank ensure compliance with regulatory requirements, and what specific measures has the bank taken to strengthen its compliance monitoring as of the 2024-25 fiscal year?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q026": {
+      "question": "By what percentage did Axis Bank's total assets increase from March 31, 2024, to March 31, 2025?",
+      "Dense only": 4,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q027": {
+      "question": "What liquidity coverage ratio was Axis Bank required to maintain according to RBI guidelines for the financial years ending on 31 March 2025 and 31 March 2024?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q028": {
+      "question": "What recent accreditation has Axis Bank received from the Ministry of External Affairs, and what services does this accreditation enable for the Passport Seva Program?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q029": {
+      "question": "How did Axis Bank adjust its key performance metrics for the fiscal year 2024-25, and what specific changes were made to reflect the bank's strategic focus?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 3
+    },
+    "q030": {
+      "question": "What changes were made to the sitting fees for attending the Corporate Social Responsibility Committee (CSC) meetings as of April 1, 2025, and what was the previous fee structure for such meetings?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q031": {
+      "question": "What are the contact details for the Joint Director of MSME in New Delhi for the 2024-25 financial year?",
+      "Dense only": 1,
+      "BM25 only": 2,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q032": {
+      "question": "What support has the Ministry of MSME launched to address delayed payments to Micro and Small Enterprises (MSEs) since October 2017, and how does it function?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q033": {
+      "question": "What significant export did the Indo German Tool Room (IGTR) in Aurangabad manufacture in 2024-25?",
+      "Dense only": null,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 2,
+      "Dense + rerank": null,
+      "Hybrid + rerank (default)": 1
+    },
+    "q034": {
+      "question": "What initiatives did the National Scheduled Caste and Scheduled Tribe Hub (NSSH) launch in October 2016 to promote entrepreneurship among SC/ST MSEs and address their credit and market linkage challenges?",
+      "Dense only": 2,
+      "BM25 only": 2,
+      "Hybrid (RRF)": 2,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q035": {
+      "question": "What awareness programmes did the Ministry of MSME organize during the Vigilance Awareness Week in October 2024, and where was a workshop held?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q036": {
+      "question": "What sub-schemes were launched under the RAMP programme by the Ministry of MSME, and what are their primary objectives?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q037": {
+      "question": "What are the contact details for the Principal Director of the MSME-Technology Centre for the Centre for the Development of Glass Industry in Firozabad?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q038": {
+      "question": "What financial assistance does the KVIC provide to institutions or individuals engaged in Khadi and Village Industries, and how is this assistance guided?",
+      "Dense only": null,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 5,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q039": {
+      "question": "What was the year of the establishment of the first coir factory in Kerala, and in which district was it located?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q040": {
+      "question": "What was the anticipated disbursement under the Interest Subsidy Eligibility Certificate (ISEC) Scheme for Khadi Institutions in the financial year 2024-25?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q041": {
+      "question": "How many Technology Centres and Extension Centres is the Ministry of MSME planning to establish under the \"Establishment of New Technology Centres / Extension Centres\" scheme, and what is the total cost of this initiative?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q042": {
+      "question": "What manufacturing activities did CITD, Hyderabad undertake in 2024-25 for M/s Bharat Heavy Electricals Limited?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q043": {
+      "question": "How many trainees successfully completed the regular training courses conducted by the Coir Board during the 2024-2025 reporting period?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q044": {
+      "question": "What was the budgetary support provided by the Ministry to KVIC under the KGVY scheme in 2024-25, and what is the status of the government receipt as of January 31, 2025?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q045": {
+      "question": "What are the contact details for the Ministry of Micro, Small and Medium Enterprises in New Delhi for the fiscal year 2024-25?",
+      "Dense only": 2,
+      "BM25 only": null,
+      "Hybrid (RRF)": 2,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q046": {
+      "question": "When will the Committee issue rules for the capitalization of bank exposures to central counterparties, and what will be the basis for these rules?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q047": {
+      "question": "What changes did the Basel Committee make to the Basel II framework in July 2009 to enhance risk coverage, and when must these changes be implemented?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q048": {
+      "question": "What are the standard supervisory haircuts for securitisation collateral under the Basel III framework, and how do they differ based on the issue rating and residual maturity?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q049": {
+      "question": "What is the maximum percentage of credit risk-weighted risk assets that general provisions/general loan-loss reserves can represent in Tier 2 capital under the Standardised Approach for credit risk according to Basel III?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q050": {
+      "question": "What are the minimum capital conservation ratios for Common Equity Tier 1 capital under the Basel III framework, including the countercyclical buffer requirement of 2.5%?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q051": {
+      "question": "What are the phased-out requirements for capital instruments that no longer qualify as non-common equity Tier 1 or Tier 2 capital under Basel III by 2018?",
+      "Dense only": 3,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 3,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q052": {
+      "question": "What did the Basel Committee on Banking Supervision do in July 2009 to strengthen the 1996 trading book capital rules?",
+      "Dense only": 2,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 2,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q053": {
+      "question": "What changes are being made to the quantitative and qualitative criteria for recognizing internal market risk models for repo-style transactions under Basel III, and how does this affect the holding period?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q054": {
+      "question": "What are the capital distribution constraints for banks under the Basel III framework when their capital levels fall within the conservation range, and how do these constraints vary as capital levels approach the minimum requirements?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q055": {
+      "question": "What credit conversion factor should banks apply to off-balance sheet items for the purposes of the leverage ratio according to Basel III, and when does the transition period for the leverage ratio begin?",
+      "Dense only": 1,
+      "BM25 only": 4,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q056": {
+      "question": "Under Basel III, how can a bank include capital issued to third parties through a Special Purpose Vehicle (SPV) in its Additional Tier 1 or Tier 2 capital?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q057": {
+      "question": "What changes are being made to the Tier 1 and Tier 2 capital requirements under Basel III to enhance the quality and consistency of capital bases across different types of financial institutions?",
+      "Dense only": 1,
+      "BM25 only": null,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q058": {
+      "question": "What are the minimum requirements for the annual review of the risk management process at a bank according to Basel III, specifically regarding counterparty credit risk models?",
+      "Dense only": 4,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 2,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    },
+    "q059": {
+      "question": "What changes will be made to Annex 4 of BCBS 189 to prevent banks from capturing the reduction in Exposure at Default (EAD) due to downgrade triggers in collateral agreements?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 1,
+      "Hybrid + rerank (default)": 1
+    },
+    "q060": {
+      "question": "According to the Basel III framework, under what conditions can a bank use a high-quality credit assessment for an unassessed claim when the borrower has a specific assessment for an issued debt?",
+      "Dense only": 1,
+      "BM25 only": 1,
+      "Hybrid (RRF)": 1,
+      "Dense + rerank": 2,
+      "Hybrid + rerank (default)": 2
+    }
+  }
+}

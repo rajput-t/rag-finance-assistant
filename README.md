@@ -1,5 +1,7 @@
 # 🏦 Finance RAG Assistant — Local Advanced RAG over Financial Documents
 
+[![tests](https://github.com/rajput-t/rag-finance-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/rajput-t/rag-finance-assistant/actions/workflows/tests.yml)
+
 > A fully local Retrieval-Augmented Generation (RAG) system that answers questions
 > about banking regulation and bank annual reports with **cited, grounded answers**.
 > Hybrid search, cross-encoder reranking and Qwen 2.5 7B: no API costs, no internet
